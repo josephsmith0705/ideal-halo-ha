@@ -1,0 +1,35 @@
+boost_heating:
+  target:
+    entity:
+      integration: ideal_halo
+      domain: climate
+  fields:
+    duration:
+      default: 60
+      selector:
+        number:
+          min: 1
+          max: 1440
+          unit_of_measurement: min
+    temperature:
+      default: 21
+      selector:
+        number:
+          min: 5
+          max: 30
+          step: 0.5
+          unit_of_measurement: "°C"
+
+boost_hot_water:
+  target:
+    entity:
+      integration: ideal_halo
+      domain: water_heater
+  fields:
+    duration:
+      default: 60
+      selector:
+        number:
+          min: 1
+          max: 1440
+          unit_of_measurement: min

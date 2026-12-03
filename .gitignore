@@ -1,0 +1,11 @@
+.venv*/
+__pycache__/
+.pytest_cache/
+.DS_Store
+.env*
+
+# Raw captures of the Halo app's traffic contain tokens, account ids and location data.
+*.har
+ideal-*.txt
+*websocket*.txt
+*capture*

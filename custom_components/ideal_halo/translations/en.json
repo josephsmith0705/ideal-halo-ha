@@ -1,0 +1,70 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Ideal Halo",
+        "description": "Sign in with your Ideal Halo app account.",
+        "data": {
+          "email": "Email",
+          "password": "Password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sign in again",
+        "description": "Your Ideal Halo session for {email} has expired. Enter your password to continue.",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Incorrect email or password.",
+      "cannot_connect": "Could not reach Ideal Halo.",
+      "no_homes": "This account has no Halo systems.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "This account is already configured.",
+      "reauth_successful": "Re-authentication was successful.",
+      "unique_id_mismatch": "That login belongs to a different Ideal Halo account."
+    }
+  },
+  "entity": {
+    "water_heater": {
+      "hot_water": {
+        "state": {
+          "off": "Off",
+          "on": "On",
+          "auto": "Auto",
+          "boost": "Boost"
+        }
+      }
+    }
+  },
+  "services": {
+    "boost_heating": {
+      "name": "Boost heating",
+      "description": "Heat to a temperature for a set time, then return to the previous mode.",
+      "fields": {
+        "duration": {
+          "name": "Duration",
+          "description": "Minutes to boost for."
+        },
+        "temperature": {
+          "name": "Temperature",
+          "description": "Target temperature during the boost."
+        }
+      }
+    },
+    "boost_hot_water": {
+      "name": "Boost hot water",
+      "description": "Heat the hot water for a set time.",
+      "fields": {
+        "duration": {
+          "name": "Duration",
+          "description": "Minutes to boost for."
+        }
+      }
+    }
+  }
+}

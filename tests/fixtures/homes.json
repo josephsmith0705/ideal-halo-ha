@@ -1,0 +1,69 @@
+{
+  "data": [
+    {
+      "type": "homes",
+      "id": "aabbccddeeff",
+      "attributes": {
+        "deviceRegistrationId": "00000000000000_aabbccddeeff",
+        "serialNumber": "aabbccddeeff",
+        "friendlyName": "Kitchen Boiler",
+        "connectedDevice": true,
+        "zones": [
+          {
+            "zoneId": ["001122334455667788", 5],
+            "type": "CH",
+            "friendlyName": "Zone 1",
+            "modelIdentifier": "ELBSingleCHHW",
+            "connectionStatus": true,
+            "batteryLevel": "high",
+            "temperatureMode": "Auto",
+            "overrideEndtime": "2026-11-28T09:13Z",
+            "heatingSetpoint": 500,
+            "holidayMode": 0,
+            "localTemperature": 1823,
+            "upperLimitLock": 3000,
+            "lowerLimitLock": 500,
+            "flame": false,
+            "frostProtectionSetpoint": 500,
+            "maxSetpoint": 3000,
+            "schedule": [
+              {
+                "day": "Sunday",
+                "events": [
+                  {"startTime": 450, "endTime": 570, "setpoint": 2000},
+                  {"startTime": 1320, "setpoint": 100}
+                ]
+              }
+            ]
+          },
+          {
+            "type": "DHW",
+            "friendlyName": "Hot Water",
+            "zoneId": ["001122334455667788", 6],
+            "flame": true,
+            "overrideEndtime": "2026-12-03T06:43Z",
+            "temperatureMode": "OverridePlus",
+            "connectionStatus": true,
+            "batteryLevel": "high",
+            "holidayMode": 0,
+            "schedule": [
+              {
+                "day": "Sunday",
+                "events": [
+                  {"startTime": 540, "endTime": 600, "on": true},
+                  {"startTime": 1080, "on": false}
+                ]
+              }
+            ],
+            "on": true,
+            "previousMode": "Off"
+          }
+        ],
+        "boiler": {"boilerType": "Unknown", "openThermCommunication": true, "capacity": 15},
+        "controlFaults": [],
+        "role": "Owner",
+        "type": "Halo H/S"
+      }
+    }
+  ]
+}
