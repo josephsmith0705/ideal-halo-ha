@@ -31,9 +31,10 @@ def fake_jwt(sub: str = USER_ID) -> str:
     return f"h.{payload}.s"
 
 
-def make_home(**zone_overrides: dict) -> Home:
-    """Fixture home; `zone_overrides` maps zone type ("CH"/"DHW") to fields to override."""
+def make_home(home: dict | None = None, **zone_overrides: dict) -> Home:
+    """Fixture home; `zone_overrides` maps zone type ("CH"/"DHW") to fields to override, `home` overrides home fields."""
     attrs = json.loads(json.dumps(_ATTRS))
+    attrs.update(home or {})
     for zone in attrs["zones"]:
         zone.update(zone_overrides.get(zone["type"], {}))
     return Home.from_attributes("aabbccddeeff", attrs)

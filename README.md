@@ -18,8 +18,13 @@ Your password is not stored; only a refresh token is kept. If it expires, Home A
 | --- | --- |
 | Thermostat (`climate`), one per heating zone | **Auto** follows your schedule, **Heat** holds a temperature, **Off**, plus a **Boost** preset |
 | Hot water (`water_heater`) | **Off**, **On**, **Auto** and **Boost** |
+| Schedules (`calendar`), one per heating zone and one for hot water | Read-only view of the weekly schedule |
+| Thermostat battery level and signal strength (`sensor`) | Diagnostics; battery is the cloud's coarse level such as "high", not a percentage |
+| Connection (`binary_sensor`) for the boiler controller, thermostat and smart wiring centre | Diagnostics; they read off, not unavailable, when the hardware is offline |
 
 Changing the target temperature switches the zone to Heat (hold), as the app does.
+
+The schedule calendars show each heating block with its temperature, and the times the hot water is on, in Home Assistant's time zone. They follow changes made in the Halo app. Home Assistant's own Schedule helper can't be created by an integration, so a calendar is used instead.
 
 ## Services
 

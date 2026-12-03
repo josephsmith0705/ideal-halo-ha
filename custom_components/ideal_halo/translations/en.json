@@ -30,6 +30,19 @@
     }
   },
   "entity": {
+    "binary_sensor": {
+      "connection": {
+        "name": "Connection"
+      }
+    },
+    "sensor": {
+      "battery_level": {
+        "name": "Battery level"
+      },
+      "signal_strength": {
+        "name": "Signal strength"
+      }
+    },
     "water_heater": {
       "hot_water": {
         "state": {

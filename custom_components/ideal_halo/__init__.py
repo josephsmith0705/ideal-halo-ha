@@ -8,14 +8,16 @@ import aiohttp
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .api import HaloApi
 from .auth import CognitoAuth, HaloAuthError, InvalidAuth
 from .const import CONF_REFRESH_TOKEN, DOMAIN
 from .coordinator import HaloConfigEntry, HaloCoordinator
+from .entity import home_device_info
 
-PLATFORMS = [Platform.CLIMATE, Platform.WATER_HEATER]
+PLATFORMS = [Platform.BINARY_SENSOR, Platform.CALENDAR, Platform.CLIMATE, Platform.SENSOR, Platform.WATER_HEATER]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: HaloConfigEntry) -> bool:
@@ -32,6 +34,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: HaloConfigEntry) -> bool
     await coordinator.async_config_entry_first_refresh()
     entry.runtime_data = coordinator
     entry.async_create_background_task(hass, coordinator.async_run_websocket(), f"{DOMAIN}_websocket")
+
+    # Sub-devices (thermostat, wiring centre) point at this one, so it must exist before the platforms load.
+    registry = dr.async_get(hass)
+    for home in coordinator.data.values():
+        registry.async_get_or_create(config_entry_id=entry.entry_id, **home_device_info(home))
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     return True
